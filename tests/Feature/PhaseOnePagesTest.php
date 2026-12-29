@@ -23,6 +23,14 @@ class PhaseOnePagesTest extends TestCase
             ->assertSee('Pembelajaran pengguna');
     }
 
+    public function test_home_leads_to_the_invitation_site_for_each_ceremony(): void
+    {
+        $response = $this->get('/')->assertSee('href="https://undangan.balisantih.com"', false);
+        foreach (['template', 'undangan/pernikahan', 'undangan/mepandes', 'undangan/otonan', 'undangan/tigang-sasih'] as $path) {
+            $response->assertSee('href="https://undangan.balisantih.com/'.$path.'"', false);
+        }
+    }
+
     public function test_admin_login_is_available_and_dashboard_is_protected(): void
     {
         $this->get('/admin/login')->assertOk()->assertSee('Masuk');

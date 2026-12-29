@@ -18,4 +18,24 @@
             <p class="mt-4 leading-7 text-stone-300">Aplikasi menggabungkan siklus Wariga, kalender lunar Pengalantaka, dan basis pengetahuan Ala-Ayuning Dewasa. Setiap hasil membedakan data terverifikasi dari hasil perhitungan serta menjelaskan faktor pendukung dan hal yang perlu dipertimbangkan.</p>
         </div>
     </section>
+
+    <section class="border-t border-stone-200 bg-white" aria-labelledby="undangan">
+        <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 lg:grid-cols-2">
+            <div>
+                <h2 id="undangan" class="text-2xl font-semibold text-santih-900">Sudah menemukan hari baiknya?</h2>
+                <p class="mt-4 max-w-xl leading-7 text-stone-600">Buat undangan digitalnya di Undangan Bali Santih. Pilih desain bernuansa Bali, isi nama, tanggal, dan lokasi, lalu bagikan lewat WhatsApp. Ada desain gratis lewat aplikasi Android.</p>
+                <a href="https://undangan.balisantih.com/template" class="mt-6 inline-flex rounded-xl bg-santih-900 px-5 py-3 text-sm font-semibold text-white">Lihat desain undangan</a>
+            </div>
+            <ul class="grid gap-3 sm:grid-cols-2">
+                @foreach ([
+                    'pernikahan' => 'Undangan pawiwahan',
+                    'mepandes' => 'Undangan metatah',
+                    'otonan' => 'Undangan otonan',
+                    'tigang-sasih' => 'Undangan tiga bulanan',
+                ] as $page => $label)
+                    <li><a href="https://undangan.balisantih.com/undangan/{{ $page }}" class="block rounded-2xl border border-stone-200 p-4 font-semibold text-santih-900 hover:text-santih-700">{{ $label }}</a></li>
+                @endforeach
+            </ul>
+        </div>
+    </section>
 @endsection

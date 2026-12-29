@@ -64,8 +64,8 @@ Bundle yang berhasil berada di
 
 ## Pemeriksaan sebelum internal testing
 
-- Verifikasi application ID `com.balisantih.wariga`, version code `6`, dan
-  version name `1.0.5`.
+- Verifikasi application ID `com.balisantih.wariga`, version code `7`, dan
+  version name `1.0.6`.
 - Pastikan hanya permission `INTERNET` dan `POST_NOTIFICATIONS` termuat.
 - Instal APK/bundle hasil release dan uji startup, login, pencarian, detail,
   share, serta penghapusan akun.

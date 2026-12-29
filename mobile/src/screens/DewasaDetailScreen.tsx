@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { format, parseISO } from 'date-fns';
 import { id } from 'date-fns/locale';
 import { useState } from 'react';
-import { Alert, Share, StyleSheet, Switch, View } from 'react-native';
+import { Alert, Linking, Share, StyleSheet, Switch, View } from 'react-native';
 
 import { endpoints } from '@/api/endpoints';
 import { queryKeys } from '@/api/queryKeys';
@@ -25,6 +25,7 @@ import type { RootStackParamList } from '@/types/navigation';
 import { sasihLabel } from '@/utils/calendar';
 import { groupReasons, readableValue } from '@/utils/dewasaDetail';
 import { statusPresentation } from '@/utils/dewasaResults';
+import { invitationLink } from '@/utils/invitationLink';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'DewasaDetail'>;
 
@@ -67,6 +68,7 @@ function DetailContent({
     const queryClient = useQueryClient();
     const isAuthenticated = useAuthStore(state => state.isAuthenticated);
     const badge = statusPresentation(detail);
+    const invitation = invitationLink(detail);
     const reasons = detail.rules ?? detail.main_reasons;
     const grouped = groupReasons(reasons);
     const calendar = detail.calendar as Record<string, any> | undefined;
@@ -208,6 +210,26 @@ function DetailContent({
 
                 {detail.explanation ? (
                     <ExplanationCard explanation={detail.explanation} />
+                ) : null}
+                {invitation ? (
+                    <View style={styles.invitation}>
+                        <AppButton
+                            fullWidth
+                            label={invitation.label}
+                            onPress={() =>
+                                Linking.openURL(invitation.url).catch(() =>
+                                    Alert.alert(
+                                        'Tautan tidak dapat dibuka',
+                                        'Silakan coba kembali beberapa saat lagi.',
+                                    ),
+                                )
+                            }
+                            variant="outline"
+                        />
+                        <AppText color="textMuted" variant="caption">
+                            Membuka situs Undangan Bali Santih di browser.
+                        </AppText>
+                    </View>
                 ) : null}
                 {/* Tanggal yang kurang baik: tampilkan dulu alasan untuk menghindarinya. */}
                 {detail.status === 'recommended' ? (
@@ -597,6 +619,7 @@ const styles = StyleSheet.create({
     },
     explanationCard: { gap: spacing.sm },
     feedbackForm: { gap: spacing.md },
+    invitation: { gap: spacing.xs },
     list: { gap: spacing.md },
     point: { flexDirection: 'row', gap: spacing.sm },
     pointText: { flex: 1 },
